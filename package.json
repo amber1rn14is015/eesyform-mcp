@@ -1,0 +1,51 @@
+{
+  "name": "eesyform-mcp",
+  "version": "1.0.0",
+  "description": "Model Context Protocol (MCP) server for EesyForm — build conversational forms, configure conditional logic, publish polls, and analyze responses from Claude, Cursor, Windsurf, and AI agents.",
+  "mcpName": "io.github.amber1rn14is015/eesyform-mcp",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "eesyform-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc && chmod +x dist/index.js",
+    "prepublishOnly": "npm run build && npm test",
+    "start": "node dist/index.js",
+    "test": "node --test dist/smoke.test.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "eesyform",
+    "forms",
+    "surveys",
+    "polls",
+    "ai-agents",
+    "claude",
+    "cursor",
+    "typeform-alternative"
+  ],
+  "author": "Amber Anand <amber@eesyform.com>",
+  "license": "MIT",
+  "homepage": "https://eesyform.com/mcp-form-builder",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amber1rn14is015/eesyform-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/amber1rn14is015/eesyform-mcp/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}
