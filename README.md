@@ -1,5 +1,9 @@
 # EesyForm MCP Server (`eesyform-mcp`)
 
+[![Glama Score](https://glama.ai/mcp/servers/amber1rn14is015/eesyform-mcp/badges/score.svg)](https://glama.ai/mcp/servers/amber1rn14is015/eesyform-mcp)
+[![npm version](https://img.shields.io/npm/v/eesyform-mcp)](https://www.npmjs.com/package/eesyform-mcp)
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.amber1rn14is015%2Feesyform--mcp-blue)](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.amber1rn14is015/eesyform-mcp)
+
 Official Model Context Protocol (MCP) server for **[EesyForm](https://eesyform.com/mcp-form-builder)** — the conversational form, survey, and visual poll builder with conditional logic, AI insights, custom domains, and live ranked results.
 
 Let AI agents (Claude Desktop, Cursor, Windsurf, VS Code, Antigravity, and custom MCP clients) create conversational forms, wire conditional logic jumps, publish live URLs, read and export responses, and inspect analytics programmatically.
@@ -74,6 +78,8 @@ npm test
 - **Website:** https://eesyform.com
 - **MCP Landing Page:** https://eesyform.com/mcp-form-builder
 - **Documentation:** https://eesyform.com/docs/mcp
+- **Glama:** https://glama.ai/mcp/servers/amber1rn14is015/eesyform-mcp
+- **Official MCP Registry:** https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.amber1rn14is015/eesyform-mcp
 - **Issues:** https://github.com/amber1rn14is015/eesyform-mcp/issues
 
 ## License
