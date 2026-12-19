@@ -23,7 +23,7 @@ test("stdio initialize, ping, and tools/list handshake", async () => {
     }, 5000);
     rl.on("line", (line) => {
       responses.push(JSON.parse(line) as Record<string, unknown>);
-      if (responses.length === 3) {
+      if (responses.length === 5) {
         clearTimeout(timer);
         child.kill();
         resolve();
@@ -52,6 +52,8 @@ test("stdio initialize, ping, and tools/list handshake", async () => {
   );
   child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id: 2, method: "ping" }) + "\n");
   child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id: 3, method: "tools/list" }) + "\n");
+  child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id: 4, method: "resources/list" }) + "\n");
+  child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id: 5, method: "prompts/list" }) + "\n");
 
   await done;
 
@@ -87,4 +89,12 @@ test("stdio initialize, ping, and tools/list handshake", async () => {
     assert.equal(typeof tool.annotations.idempotentHint, "boolean");
     assert.equal(typeof tool.annotations.openWorldHint, "boolean");
   }
+
+  const resources = responses[3] as { id: number; result: { resources: unknown[] } };
+  assert.equal(resources.id, 4);
+  assert.equal(resources.result.resources.length, 3);
+
+  const prompts = responses[4] as { id: number; result: { prompts: unknown[] } };
+  assert.equal(prompts.id, 5);
+  assert.equal(prompts.result.prompts.length, 2);
 });

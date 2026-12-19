@@ -16,6 +16,59 @@ import readline from "node:readline";
 import { MCP_TOOLS } from "./tools.js";
 import type { JsonRpcRequest, JsonRpcResponse } from "./types.js";
 
+const MCP_RESOURCES = [
+  {
+    uri: "eesyform://workspace",
+    name: "Workspace Details",
+    description: "Active workspace metadata, billing tier, and limits",
+    mimeType: "application/json",
+  },
+  {
+    uri: "eesyform://forms",
+    name: "Workspace Forms",
+    description: "List of all conversational forms in this workspace",
+    mimeType: "application/json",
+  },
+  {
+    uri: "eesyform://templates",
+    name: "Form Templates",
+    description: "Catalog of 119 built-in form templates across 18 categories",
+    mimeType: "application/json",
+  },
+];
+
+const MCP_PROMPTS = [
+  {
+    name: "create_lead_generation_form",
+    description:
+      "Generates an engaging, high-converting lead capture form strategy with optimal question flow.",
+    arguments: [
+      {
+        name: "productOrService",
+        description: "What product, service, or offering is being promoted?",
+        required: true,
+      },
+      {
+        name: "targetAudience",
+        description: "Target demographic or industry (e.g. B2B founders, homeowners).",
+        required: false,
+      },
+    ],
+  },
+  {
+    name: "analyze_form_responses",
+    description:
+      "Guides deep analysis of form submissions: identifying trends, sentiment, friction points, and key quotes.",
+    arguments: [
+      {
+        name: "formTitle",
+        description: "The title or goal of the form being analyzed.",
+        required: true,
+      },
+    ],
+  },
+];
+
 const SERVER_INFO = {
   name: "eesyform-mcp",
   version: "1.0.0",
@@ -93,6 +146,24 @@ async function handleRequest(line: string): Promise<void> {
       jsonrpc: "2.0",
       id,
       result: { tools: MCP_TOOLS },
+    });
+    return;
+  }
+
+  if (req.method === "resources/list") {
+    writeResponse({
+      jsonrpc: "2.0",
+      id,
+      result: { resources: MCP_RESOURCES },
+    });
+    return;
+  }
+
+  if (req.method === "prompts/list") {
+    writeResponse({
+      jsonrpc: "2.0",
+      id,
+      result: { prompts: MCP_PROMPTS },
     });
     return;
   }
